@@ -71,3 +71,7 @@ export default defineConfig([
   },
 ])
 ```
+
+
+## Demo
+Deployed to GitHub Pages: [https://illhhd.github.io/sales-management/](https://illhhd.github.io/sales-management/)
