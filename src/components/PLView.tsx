@@ -35,7 +35,13 @@ export function PLView({ projectId, onBack }: { projectId?: string; onBack: () =
             });
         } else if (projectId) {
             const prj = store.getProject(projectId);
-            if (prj) setData(JSON.parse(JSON.stringify(prj))); // Deep clone for local editing
+            if (prj) {
+                setData(JSON.parse(JSON.stringify(prj))); // Deep clone for local editing
+            } else {
+                setData(null);
+            }
+        } else {
+            setData(null);
         }
     }, [projectId, store]);
 
@@ -48,6 +54,25 @@ export function PLView({ projectId, onBack }: { projectId?: string; onBack: () =
 
         return { revenueTotal, expenseTotal, grossProfit, margin };
     }, [data?.revenues, data?.expenses]);
+
+    if (!projectId) {
+        return (
+            <div className="flex flex-col items-center justify-center p-24 text-center space-y-4 animate-in fade-in duration-500">
+                <div className="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center text-slate-400">
+                    <ChevronLeft size={32} />
+                </div>
+                <div>
+                    <h3 className="text-xl font-bold text-slate-900">案件が選択されていません</h3>
+                    <p className="text-slate-500 mt-2 max-w-xs">
+                        案件一覧から案件を選択するか、新規案件作成ボタンから入力を開始してください。
+                    </p>
+                </div>
+                <Button variant="primary" onClick={onBack}>
+                    案件一覧に戻る
+                </Button>
+            </div>
+        );
+    }
 
     if (!data) return <div className="p-12 text-center text-slate-400">読み込み中...</div>;
 
